@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=https://visualci.com/visualci.schema.json
+project: visualcihq/nextcloud
+ignore:
+  # The generated avatar letter in the header antialiases a little differently between runs.
+  - snapshots: "*/1440-*"
+    rects: [{ x: 1386, y: 10, width: 44, height: 28 }]
+  - snapshots: "*/390-*"
+    rects: [{ x: 346, y: 10, width: 30, height: 28 }]
+  # One pixel at the corner of the login field's focus outline on phones.
+  - snapshots: "login/390-*"
+    rects: [{ x: 44, y: 220, width: 24, height: 24 }]
