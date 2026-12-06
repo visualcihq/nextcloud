@@ -1,0 +1,43 @@
+# Takes screenshots of the main screens (tests/playwright/e2e/visualci) with
+# the Playwright e2e harness and sends them to VisualCI, which compares each
+# with the approved one and shows what changed for review.
+name: VisualCI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  screenshots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: true # for 3rdparty
+      - name: Read package.json
+        uses: nextcloud-libraries/parse-package-engines-action@39fcc545a815c353dd0a3fd8fd2ef6e59fd02b92 # v0.2.0
+        id: versions
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ steps.versions.outputs.node-version }}
+      - run: npm i -g 'npm@${{ steps.versions.outputs.package-manager-version }}'
+      - name: Install dependencies and build
+        run: |
+          npm ci
+          npm run build --if-present
+      - run: npm run playwright:install-ci --if-present
+      - name: Take the screenshots
+        env:
+          VISUALCI_OUT: ${{ github.workspace }}/visualci-out
+        run: npx playwright test --project=default tests/playwright/e2e/visualci
+      - uses: DocSpring/visualci/clients/github-action@v0.2.32
+        if: ${{ !cancelled() }}
+        with:
+          token: ${{ secrets.VISUALCI_TOKEN }}
+          upload: visualci-out
