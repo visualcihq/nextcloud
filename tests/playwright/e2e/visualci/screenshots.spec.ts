@@ -29,10 +29,11 @@ const SIZES = [
 ]
 const SCHEMES = ['light', 'dark'] as const
 
-const SCREENS: { name: string, path: string, ready: string }[] = [
+const SCREENS: { name: string, path: string, ready: string, scroll?: string }[] = [
 	{ name: 'dashboard', path: 'apps/dashboard/', ready: '#app-dashboard' },
 	{ name: 'files', path: 'apps/files/files?dir=/Apollo', ready: '[data-cy-files-list-row-name="Mission plan.md"]' },
 	{ name: 'personal-settings', path: 'settings/user', ready: '#content' },
+	{ name: 'security', path: 'settings/user/security', ready: '#app-tokens-table', scroll: '#app-tokens-table' },
 	{ name: 'users', path: 'settings/users', ready: '#content' },
 	{ name: 'theming', path: 'settings/admin/theming', ready: '#content' },
 ]
@@ -65,6 +66,9 @@ for (const size of SIZES) {
 			for (const screen of SCREENS) {
 				await page.goto(screen.path)
 				await page.locator(screen.ready).first().waitFor()
+				if (screen.scroll) {
+					await page.locator(screen.scroll).first().evaluate((el) => el.scrollIntoView({ block: 'start' }))
+				}
 				await shoot(page, screen.name, size.width, scheme)
 			}
 		})
