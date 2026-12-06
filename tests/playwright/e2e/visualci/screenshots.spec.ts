@@ -32,9 +32,9 @@ const SCHEMES = ['light', 'dark'] as const
 const SCREENS: { name: string, path: string, ready: string }[] = [
 	{ name: 'dashboard', path: 'apps/dashboard/', ready: '#app-dashboard' },
 	{ name: 'files', path: 'apps/files/files?dir=/Apollo', ready: '[data-cy-files-list-row-name="Mission plan.md"]' },
-	{ name: 'personal-settings', path: 'settings/user', ready: '#app-content' },
-	{ name: 'users', path: 'settings/users', ready: '#app-content' },
-	{ name: 'theming', path: 'settings/admin/theming', ready: '#app-content' },
+	{ name: 'personal-settings', path: 'settings/user', ready: '#content' },
+	{ name: 'users', path: 'settings/users', ready: '#content' },
+	{ name: 'theming', path: 'settings/admin/theming', ready: '#content' },
 ]
 
 test.use({ timezoneId: 'UTC', locale: 'en-US' })
