@@ -11,6 +11,7 @@
 import type { Page } from '@playwright/test'
 
 import { User } from '@nextcloud/e2e-test-server'
+import { login } from '@nextcloud/e2e-test-server/playwright'
 import { mkdir, uploadContent } from '../../support/utils/dav.ts'
 import { test } from '../../support/fixtures/admin-session.ts'
 import { mkdirSync } from 'node:fs'
@@ -47,6 +48,7 @@ async function shoot(page: Page, name: string, width: number, scheme: string) {
 }
 
 test.beforeAll(async ({ request }) => {
+	await login(request, admin)
 	await mkdir(request, admin, '/Apollo').catch(() => {})
 	await uploadContent(request, admin, '# Mission plan\n', 'text/markdown', '/Apollo/Mission plan.md', MTIME)
 	await uploadContent(request, admin, 'name,role\nAldrin,LMP\n', 'text/csv', '/Apollo/Crew.csv', MTIME)
